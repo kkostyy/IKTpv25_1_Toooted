@@ -4,6 +4,7 @@ name: Installer
 
 on:
   push:
+    branches: ['**']
     tags: ['v*']
     paths: ['IKTpv25_1_Toooted/**', 'ToodedInstaller/**', '.github/workflows/installer.yml']
   workflow_dispatch:
