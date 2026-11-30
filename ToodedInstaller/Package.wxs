@@ -1,0 +1,53 @@
+<!-- Tooded App installer: paigaldab programmi kausta Program Files\TTHK\Tooded App,
+     loob otseteed Start-menüüsse ja töölauale. Andmebaas tekib esimesel käivitamisel
+     kausta AppData\Local\ToodedApp (vt Kaustad.cs). -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Tooded App"
+           Manufacturer="TTHK"
+           Version="1.10.0"
+           UpgradeCode="9eeb48dc-bc17-42c0-9231-f053f5d2ecef"
+           Scope="perMachine">
+
+    <!-- Uuem versioon asendab vana, vanemat üle uue paigaldada ei saa -->
+    <MajorUpgrade DowngradeErrorMessage="Uuem Tooded App on juba paigaldatud." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="Ikoon.ico" SourceFile="$(var.Ikoon)" />
+    <Property Id="ARPPRODUCTICON" Value="Ikoon.ico" />
+
+    <!-- Paigaldusviisard, kus saab kausta valida -->
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="Litsents.rtf" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="TootjaKaust" Name="TTHK">
+        <Directory Id="INSTALLFOLDER" Name="Tooded App" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="MenyyKaust" Name="Tooded App" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Pohi" Title="Tooded App">
+      <ComponentGroupRef Id="ProgrammiFailid" />
+      <ComponentRef Id="Otseteed" />
+    </Feature>
+
+    <!-- Kõik publish-kausta failid (exe, .NET, SQLite, Pildid, Andmed) -->
+    <ComponentGroup Id="ProgrammiFailid" Directory="INSTALLFOLDER">
+      <Files Include="!(bindpath.publish)**" />
+    </ComponentGroup>
+
+    <!-- Otseteed: Start-menüü ja töölaud -->
+    <Component Id="Otseteed" Directory="MenyyKaust">
+      <Shortcut Id="MenyyOtsetee" Name="Tooded App" Target="[INSTALLFOLDER]IKTpv25_1_Toooted.exe"
+                WorkingDirectory="INSTALLFOLDER" Icon="Ikoon.ico" />
+      <Shortcut Id="TooLauaOtsetee" Directory="DesktopFolder" Name="Tooded App"
+                Target="[INSTALLFOLDER]IKTpv25_1_Toooted.exe" WorkingDirectory="INSTALLFOLDER" Icon="Ikoon.ico" />
+      <RemoveFolder Id="EemaldaMenyyKaust" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\TTHK\Tooded App" Name="Paigaldatud" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>
