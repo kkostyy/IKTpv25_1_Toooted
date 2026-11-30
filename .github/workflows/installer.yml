@@ -1,0 +1,35 @@
+# Installer (.msi): programm avaldatakse (FolderProfile) ja WiX ehitab sellest ToodedInstaller.msi.
+# Tulemus: Actions → käivitus → Artifacts → ToodedInstaller; sildi (v*) puhul ka GitHub Release'i alla.
+name: Installer
+
+on:
+  push:
+    tags: ['v*']
+    paths: ['IKTpv25_1_Toooted/**', 'ToodedInstaller/**', '.github/workflows/installer.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  msi:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Avalda programm
+        run: dotnet publish IKTpv25_1_Toooted/IKTpv25_1_Toooted.csproj -p:PublishProfile=FolderProfile
+      - name: Ehita installer
+        run: dotnet build ToodedInstaller/ToodedInstaller.wixproj -c Release
+      - name: Kopeeri
+        run: Copy-Item ToodedInstaller\bin\x64\Release\et-EE\ToodedInstaller.msi ToodedInstaller.msi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ToodedInstaller
+          path: ToodedInstaller.msi
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ToodedInstaller.msi

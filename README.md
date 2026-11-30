@@ -104,22 +104,25 @@ Vana `email.json` viiakse esimesel käivitamisel automaatselt andmebaasi ja kust
 ## Installer (.msi) – juhend osa 7
 
 Andmebaas on SQLite (juhend 7.1 variant B), seega teises arvutis pole LocalDB-d vaja.
-Publish-profiil on valmis: `Properties/PublishProfiles/FolderProfile.pubxml`
+Publish-profiil: `IKTpv25_1_Toooted/Properties/PublishProfiles/FolderProfile.pubxml`
 (Release, win-x64, **Self-contained** – .NET 8 on kaasas, eeldusi pole vaja).
 
-1. Extensions → Manage Extensions → **Microsoft Visual Studio Installer Projects 2022** → Install,
-   sulge ja ava Visual Studio uuesti.
-2. Paremklõps Solutionil → Add → New Project → **Setup Project** → nimi `ToodedInstaller`.
-   Properties: Manufacturer = `TTHK`, ProductName = `Tooded App`.
-3. File System → Application Folder → paremklõps → Add → **Project Output…** →
-   Project: `IKTpv25_1_Toooted` → **Publish Items** → OK.
-   Vali „Publish Items“ → Properties → **PublishProfilePath** → `Properties\PublishProfiles\FolderProfile.pubxml`.
-4. Application Folder → paremklõps → Add → File… → `IKTpv25_1_Toooted\Ikoon.ico`.
-5. User's Programs Menu → Add → Folder `Tooded App` → selle sees Add → Shortcut →
-   Application Folder → Publish Items from IKTpv25_1_Toooted. Otsetee Properties: Name `Tooded App`, Icon → `Ikoon.ico`.
-6. User's Desktop → Add → Shortcut → sama sihtmärk ja ikoon.
-7. Ülal Configuration **Release** → paremklõps `ToodedInstaller` → **Build**.
-   Kaustas `ToodedInstaller\Release` on `ToodedInstaller.msi` ja `setup.exe`.
+Installeri projekt on kaustas `ToodedInstaller` (WiX Toolset 5):
+- `Package.wxs` – mis paigaldatakse: kõik publish-kausta failid kausta `Program Files\TTHK\Tooded App`,
+  otseteed Start-menüüsse ja töölauale, paigaldusviisard (kausta valik), desinstallimine Programs and Features kaudu;
+- `ToodedInstaller.wixproj` – kust failid võetakse (publish-kaust) ja ikoon.
+
+**Valmis .msi:** GitHub → Actions → **Installer** → viimane käivitus → Artifacts → `ToodedInstaller`
+(sildi `v*` puhul ka Releases all).
+
+Ise ehitamine (Windows, käsurida repo juurkaustas):
+
+```
+dotnet publish IKTpv25_1_Toooted/IKTpv25_1_Toooted.csproj -p:PublishProfile=FolderProfile
+dotnet build ToodedInstaller/ToodedInstaller.wixproj -c Release
+```
+
+Tulemus: `ToodedInstaller\bin\x64\Release\et-EE\ToodedInstaller.msi`.
 
 Testi teises arvutis või virtuaalmasinas: otseteest käivitub sisselogimisaken, esimesel käivitamisel
 tekib andmebaas koos kategooriate, toodete ja kahe kasutajaga.
