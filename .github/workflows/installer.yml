@@ -25,7 +25,7 @@ jobs:
       - name: Ehita installer
         run: dotnet build ToodedInstaller/ToodedInstaller.wixproj -c Release
       - name: Kopeeri
-        run: Copy-Item ToodedInstaller\bin\x64\Release\et-EE\ToodedInstaller.msi ToodedInstaller.msi
+        run: Copy-Item ToodedInstaller\bin\Release\ToodedInstaller.msi ToodedInstaller.msi
       - uses: actions/upload-artifact@v4
         with:
           name: ToodedInstaller

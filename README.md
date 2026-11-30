@@ -122,7 +122,7 @@ dotnet publish IKTpv25_1_Toooted/IKTpv25_1_Toooted.csproj -p:PublishProfile=Fold
 dotnet build ToodedInstaller/ToodedInstaller.wixproj -c Release
 ```
 
-Tulemus: `ToodedInstaller\bin\x64\Release\et-EE\ToodedInstaller.msi`.
+Tulemus: `ToodedInstaller\bin\Release\ToodedInstaller.msi`.
 
 Testi teises arvutis või virtuaalmasinas: otseteest käivitub sisselogimisaken, esimesel käivitamisel
 tekib andmebaas koos kategooriate, toodete ja kahe kasutajaga.
