@@ -1,0 +1,19 @@
+<!-- Installer (.msi) WiX Toolset 5 abil.
+     Enne ehitamist: dotnet publish IKTpv25_1_Toooted -p:PublishProfile=FolderProfile
+     Siis: dotnet build ToodedInstaller -c Release  →  bin\Release\ToodedInstaller.msi -->
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputName>ToodedInstaller</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <Cultures>et-EE</Cultures>
+    <PublishKaust>$(MSBuildThisFileDirectory)..\IKTpv25_1_Toooted\bin\Release\net8.0-windows\win-x64\publish\</PublishKaust>
+    <DefineConstants>Ikoon=$(MSBuildThisFileDirectory)..\IKTpv25_1_Toooted\Ikoon.ico</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Programmi failid (publish-kaust) – Package.wxs-is !(bindpath.publish) -->
+    <BindPath Include="$(PublishKaust)" BindName="publish" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>
