@@ -1,6 +1,6 @@
 <!-- Installer (.msi) WiX Toolset 5 abil.
      Enne ehitamist: dotnet publish IKTpv25_1_Toooted -p:PublishProfile=FolderProfile
-     Siis: dotnet build ToodedInstaller -c Release  →  bin\x64\Release\et-EE\ToodedInstaller.msi -->
+     Siis: dotnet build ToodedInstaller -c Release  →  bin\Release\ToodedInstaller.msi -->
 <Project Sdk="WixToolset.Sdk/5.0.2">
   <PropertyGroup>
     <OutputName>ToodedInstaller</OutputName>
