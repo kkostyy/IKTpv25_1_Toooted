@@ -436,8 +436,8 @@ public static class Arve
     // Kui e-posti seadeid pole, avatakse e-posti programm ja kaust, kus PDF on.
     public static string Saada(string saaja, string pdfFail, Ost ost)
     {
-        var seaded = EmailSeaded.Lae();
-        if (!seaded.OnSeadistatud)
+        var saatja = new GmailSaatja();
+        if (!saatja.OnSeadistatud)
         {
             string url = "mailto:" + saaja
                          + "?subject=" + Uri.EscapeDataString(KirjaTeema(ost))
@@ -449,8 +449,9 @@ public static class Arve
                    "\n\nAutomaatseks saatmiseks täida menüüs Haldus → E-posti seaded.";
         }
 
-        using (Keel.Ajutiselt(seaded.TsekiKeeleKood))   // e-kiri tšeki keeles, mitte programmi keeles
-            seaded.SaadaHtml(saaja, KirjaTeema(ost), KirjaSisu(ost), KirjaHtml(ost, saaja), Banner(), pdfFail);
+        // Kontroll ja saatmine on ArveTeenuses (seda saab testida mock-saatjaga)
+        string? viga = new ArveTeenus(saatja).SaadaArve(saaja, pdfFail, ost);
+        if (viga != null) throw new InvalidOperationException(Keel.T(viga));
         return Keel.F("Tšekk saadetud aadressile {0}", saaja);
     }
 
