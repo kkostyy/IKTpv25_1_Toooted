@@ -3,7 +3,8 @@ using Xunit;
 
 namespace IKTpv25_1_Toooted.Tests;
 
-// Ostukorv on staatiline: kõik selle testid on ühes klassis (xUnit käivitab need järjest)
+// Ostukorv on staatiline: kõik seda kasutavad klassid on samas kollektsioonis (käivitatakse järjest)
+[Collection("Ostukorv")]
 public class OstukorviTestid
 {
     public OstukorviTestid() => Ostukorv.Tyhjenda();

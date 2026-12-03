@@ -16,8 +16,15 @@ public class ToodedContext : DbContext
     public DbSet<Partii> Partiid => Set<Partii>();
     public DbSet<PereKorviRida> PereKorv => Set<PereKorviRida>();
 
+    public ToodedContext() { }
+
+    // Testid annavad siia oma andmebaasi seadistuse (SQLite mälus)
+    public ToodedContext(DbContextOptions<ToodedContext> options) : base(options) { }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        if (optionsBuilder.IsConfigured) return;   // test on andmebaasi juba määranud
+
         // SQLite: andmebaas on fail AppData\Local\ToodedApp\tooded.db (LocalDB-d pole teises arvutis vaja)
         Directory.CreateDirectory(Kaustad.Juur);
         optionsBuilder.UseSqlite($"Data Source={Kaustad.AndmebaasiFail}");
