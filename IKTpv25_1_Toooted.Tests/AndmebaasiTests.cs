@@ -71,4 +71,67 @@ public class AndmebaasiTests : AndmebaasiTest
         Assert.Single(joogid.Tooded);
         Assert.Equal("Mahl", joogid.Tooded.First().Toodenimetus);
     }
+
+    [Fact]
+    public void Ost_Kustutamine_KustutabKaRead()
+    {
+        Db.Ostud.Add(new Ost
+        {
+            Aeg = DateTime.Now, Summa = 2m,
+            Read = { new OstuRida { Toodenimetus = "Piim", Kogus = 1, Hind = 1m },
+                     new OstuRida { Toodenimetus = "Leib", Kogus = 1, Hind = 1m } }
+        });
+        Db.SaveChanges();
+        Db.ChangeTracker.Clear();
+
+        Db.Ostud.Remove(Db.Ostud.Single());   // read pole mälus: kustutab andmebaas (ON DELETE CASCADE)
+        Db.SaveChanges();
+
+        Assert.Equal(0, Db.OstuRead.Count());
+    }
+
+    [Fact]
+    public void Klient_Kustutamine_OstJaabAlles()
+    {
+        var klient = new Klient { Nimi = "Mari", Kaardinumber = "100001" };
+        Db.Ostud.Add(new Ost { Aeg = DateTime.Now, Summa = 1m, Klient = klient });
+        Db.SaveChanges();
+        Db.ChangeTracker.Clear();
+
+        Db.Kliendid.Remove(Db.Kliendid.Single());
+        Db.SaveChanges();
+        Db.ChangeTracker.Clear();
+
+        var ost = Db.Ostud.Single();   // ON DELETE SET NULL
+        Assert.Null(ost.KlientId);
+    }
+
+    [Fact]
+    public void Toode_Kustutamine_MyygiridaJaabAlles()
+    {
+        var toode = new Toode { Toodenimetus = "Piim", Kogus = 5, Hind = 1m, KategooriaId = 1 };
+        Db.Toodetabel.Add(toode);
+        Db.SaveChanges();
+        Db.Ostud.Add(new Ost { Aeg = DateTime.Now, Summa = 1m, Read = { new OstuRida { ToodeId = toode.Id, Toodenimetus = "Piim", Kogus = 1, Hind = 1m } } });
+        Db.SaveChanges();
+        Db.ChangeTracker.Clear();
+
+        Db.Toodetabel.Remove(Db.Toodetabel.Single());
+        Db.SaveChanges();
+        Db.ChangeTracker.Clear();
+
+        var rida = Db.OstuRead.Single();
+        Assert.Null(rida.ToodeId);
+        Assert.Equal("Piim", rida.Toodenimetus);   // nimi salvestati ostu hetkel
+    }
+
+    [Fact]
+    public void Toode_HindKahekohaline_SalvestubTapselt()
+    {
+        Db.Toodetabel.Add(new Toode { Toodenimetus = "Juust", Kogus = 1, Hind = 4.99m, KategooriaId = 1 });
+        Db.SaveChanges();
+        Db.ChangeTracker.Clear();
+
+        Assert.Equal(4.99m, Db.Toodetabel.Single().Hind);
+    }
 }

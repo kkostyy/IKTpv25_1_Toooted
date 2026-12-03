@@ -39,4 +39,24 @@ public class PasswordHelperTests
         // BCrypt lisab igale räsile juhusliku "soola"
         Assert.NotEqual(rasi1, rasi2);
     }
+
+    [Theory]
+    [InlineData("admin123")]
+    [InlineData("pikk parool tühikutega")]
+    [InlineData("õäöü-ÕÄÖÜ")]
+    public void Verify_EriParoolid_OigeSobib(string parool)
+    {
+        string rasi = PasswordHelper.Hash(parool);
+
+        Assert.True(PasswordHelper.Verify(parool, rasi));
+        Assert.False(PasswordHelper.Verify(parool + "x", rasi));
+    }
+
+    [Fact]
+    public void Verify_TuhiParool_EiSobi()
+    {
+        string rasi = PasswordHelper.Hash("salajane");
+
+        Assert.False(PasswordHelper.Verify("", rasi));
+    }
 }
