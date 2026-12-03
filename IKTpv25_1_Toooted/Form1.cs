@@ -198,14 +198,14 @@ namespace IKTpv25_1_Toooted
         private bool LoeVorm(Toode toode)
         {
             string nimi = txtNimetus.Text.Trim();
-            if (nimi.Length == 0)
+            if (!ToodeValidaator.OnKorrektneNimi(nimi))
             {
                 Teade.Show("Sisesta toote nimetus!");
                 txtNimetus.Focus();
                 return false;
             }
 
-            if (!int.TryParse(txtKogus.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int kogus))
+            if (!ToodeValidaator.LoeKogus(txtKogus.Text, out int kogus))
             {
                 Teade.Show("Kogus peab olema täisarv (0 või rohkem)!");
                 txtKogus.Focus();
@@ -213,9 +213,7 @@ namespace IKTpv25_1_Toooted
             }
 
             // Lubame nii koma kui punkti: 2,50 või 2.50
-            string hindTekst = txtHind.Text.Trim().Replace(',', '.');
-            if (!decimal.TryParse(hindTekst, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal hind)
-                || hind < 0 || hind > 99999999m)
+            if (!ToodeValidaator.LoeHind(txtHind.Text, out decimal hind))
             {
                 Teade.Show("Hind peab olema arv (0 või rohkem)!");
                 txtHind.Focus();
