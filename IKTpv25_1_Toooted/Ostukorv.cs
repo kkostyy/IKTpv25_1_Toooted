@@ -132,14 +132,6 @@ public static class Ostukorv
         if (Ridad.Remove(rida)) Muutus?.Invoke();
     }
 
-    // Paneb korvi tagasi varem salvestatud read (isekontroll kasutab korvi ajutiselt)
-    public static void Taasta(IEnumerable<KorvRida> read)
-    {
-        Ridad.Clear();
-        Ridad.AddRange(read);
-        Muutus?.Invoke();
-    }
-
     public static void Tyhjenda()
     {
         Ridad.Clear();

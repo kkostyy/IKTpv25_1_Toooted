@@ -55,4 +55,24 @@ public class KasutajaTeenusTests : AndmebaasiTest
 
         Assert.NotNull(kasutaja);
     }
+
+    [Fact]
+    public void LogiSisse_Kliendikaardiga_LaebKaKliendi()
+    {
+        Db.Kasutajad.Add(new Kasutaja
+        {
+            Kasutajanimi = "ostja",
+            ParoolHash = PasswordHelper.Hash("ostja123"),
+            Roll = Kasutaja.Ostja,
+            Klient = new Klient { Nimi = "Mari", Kaardinumber = "100002" }
+        });
+        Db.SaveChanges();
+        Db.ChangeTracker.Clear();   // klient peab tulema Include'iga, mitte mälust
+
+        var kasutaja = _teenus.LogiSisse("ostja", "ostja123");
+
+        Assert.NotNull(kasutaja);
+        Assert.NotNull(kasutaja.Klient);
+        Assert.Equal("Mari", kasutaja.Klient.Nimi);
+    }
 }
