@@ -234,6 +234,7 @@ namespace IKTpv25_1_Toooted
             L("E-posti seaded...", () => AvaVorm(new EmailSeadedVorm()), true);
             L("Makse seaded...", () => AvaVorm(new MakseSeadedVorm()), true);
             L("Registreeri kasutaja...", () => AvaVorm(new RegistreerimineVorm(lubaOmanik: true)), true);
+            L("Isekontroll...", () => AvaVorm(new IsekontrollVorm()), true);
             m.Items.Add(new ToolStripSeparator());
             ToolStripMenuItem V(string t, Action a, bool valitud) { var i = new ToolStripMenuItem(Keel.T(t), null, (s, e) => a()) { Checked = valitud }; m.Items.Add(i); return i; }
             V("Hele teema", () => Teema.Sea(false, Teema.AktsendiNimi), !Teema.Tume);
