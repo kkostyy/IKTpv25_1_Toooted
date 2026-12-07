@@ -15,6 +15,7 @@
         private readonly ToolStripMenuItem menuMyygipaneel = new("Müügipaneel...");
         private readonly ToolStripMenuItem menuPartiid = new("Partiid ja säilivusaeg...");
         private readonly ToolStripMenuItem menuOhtu = new("Õhtune soodustus...");
+        private readonly ToolStripMenuItem menuTestid = new("Ühiktestid...");
         private readonly ToolStripStatusLabel lblKasutaja = new();
         private string? algneTiitel;
         private Point tabKassaAlgne;
@@ -56,6 +57,9 @@
             menuMakse.Click += (s, e) => AvaVorm(new MakseSeadedVorm());
             menuEksport.Click += (s, e) => CsvEksport.Tooted(this);
             menuEmail.Click += (s, e) => AvaVorm(new EmailSeadedVorm());
+            haldus.DropDownItems.Add(new ToolStripSeparator());
+            haldus.DropDownItems.Add(menuTestid);
+            menuTestid.Click += (s, e) => AvaVorm(new TestidVorm());
             menuKliendid.Click += (s, e) => AvaVorm(new KliendidVorm());
             menuStatistika.Click += (s, e) => AvaVorm(new StatistikaVorm());
 
@@ -103,6 +107,7 @@
             menuMyygipaneel.Visible = omanik;
             menuPartiid.Visible = omanik;
             menuOhtu.Visible = omanik;
+            menuTestid.Visible = omanik;
 
             // Ostja (klient) ei näe kassat ega ladu: talle avaneb kohe e-pood
             if (AktiivneKasutaja.OnOstja)
@@ -251,6 +256,7 @@
             kulg.Lisa("koos", "\uE8EC", "Ostetakse koos", () => AvaVorm(new OstukorviAnalyysVorm()), nahtav: () => AktiivneKasutaja.OnOmanik);
             kulg.Lisa("demo", "\uE7B8", "Demoandmed", AvaDemo, nahtav: () => AktiivneKasutaja.OnOmanik);
             kulg.Lisa("statistika", "\uE9D2", "Statistika", () => AvaVorm(new StatistikaVorm()), nahtav: () => AktiivneKasutaja.OnOmanik);
+            kulg.Lisa("testid", "\uE73E", "Ühiktestid", () => AvaVorm(new TestidVorm()), nahtav: () => AktiivneKasutaja.OnOmanik);
             kulg.Lisa("seaded", "\uE713", "Seaded", () => SeadedVorm.Ava(this));
             kulg.Valju = VahetaKasutajat;
             kulg.ValjuTekst = "Vaheta kasutajat";

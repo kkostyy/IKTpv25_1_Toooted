@@ -287,10 +287,10 @@ namespace IKTpv25_1_Toooted
             try
             {
                 using var db = new ToodedContext();
-                var kasutaja = db.Kasutajad.Include(k => k.Klient).FirstOrDefault(k => k.Kasutajanimi == nimi);
+                var kasutaja = new KasutajaTeenus(db).LogiSisse(nimi, txtParool.Text);
 
                 // Sama teade mõlemal juhul: võõras ei saa teada, kas selline kasutaja on olemas
-                if (kasutaja == null || !PasswordHelper.Verify(txtParool.Text, kasutaja.ParoolHash))
+                if (kasutaja == null)
                 {
                     lblViga.Text = "Vale kasutajanimi või parool.";
                     txtParool.Clear();
